@@ -1,0 +1,22 @@
+{
+  "name": "orbitsplit",
+  "version": "1.0.0",
+  "description": "Pay-per-call API paywall for AI agents on Stellar testnet",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "setup": "node scripts/setup.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

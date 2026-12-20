@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OrbitSplit — agent payments on Stellar</title>
+<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.5}
+code{background:#f2f2f2;padding:2px 6px;border-radius:4px}button{padding:10px 18px;font-size:16px;cursor:pointer}
+pre{background:#111;color:#7f7;padding:16px;border-radius:8px;overflow:auto}</style></head>
+<body>
+<h1>🛰️ OrbitSplit</h1>
+<p>Pay-per-call API paywall for AI agents, settled on <b>Stellar testnet</b>.
+An agent requests a premium resource, gets HTTP <code>402</code> + a memo-coded
+invoice, pays in XLM, and unlocks the payload — no accounts, no cards, no custodian.</p>
+<button id="go">Request premium resource</button>
+<pre id="out">…</pre>
+<script>
+const out = document.getElementById('out');
+document.getElementById('go').onclick = async () => {
+  const r = await fetch('/api/premium');
+  const b = await r.json();
+  out.textContent = r.status + ' ' + JSON.stringify(b, null, 2) +
+    '\n\nPay the invoice (see scripts/demo.mjs for the automated agent), then:\n' +
+    'GET /api/premium?invoice=' + (b.invoice?.id || '');
+};
+</script>
+</body></html>

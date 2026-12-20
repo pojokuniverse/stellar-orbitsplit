@@ -1,0 +1,55 @@
+HTTP/1.1 402 Payment Required
+content-type: application/json
+Date: Sun, 20 Dec 2026 05:28:57 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{
+  "error": "payment required",
+  "invoice": {
+    "id": "os-12a8e7690c4790be",
+    "memo": "os-12a8e7690c4790be",
+    "amount": "1.0000000",
+    "asset": "XLM",
+    "resource": "/api/premium",
+    "destination": "GBGDTG27ITHRORBOVDMAJJFVPSEN74XIFRUY4VKTC4OONKONLYF36SPP",
+    "status": "pending",
+    "createdAt": 1797744537316,
+    "expiresAt": 1797745437316,
+    "txHash": null,
+    "payer": null
+  },
+  "howToPay": "Send 1.0000000 XLM to GBGDTG27ITHRORBOVDMAJJFVPSEN74XIFRUY4VKTC4OONKONLYF36SPP with text memo \"os-12a8e7690c4790be\" on Stellar testnet, then retry /api/premium?invoice=os-12a8e7690c4790be"
+}---DEMO---
+
+> orbitsplit@1.0.0 demo
+> node scripts/demo.mjs
+
+1) Agent requests premium resource (no payment yet)...
+   -> 402 payment required
+   Invoice os-8d53c7010b99c75b: pay 1.0000000 XLM to GBGDTG27ITHRORBOVDMAJJFVPSEN74XIFRUY4VKTC4OONKONLYF36SPP memo "os-8d53c7010b99c75b"
+2) Agent creates + funds its own testnet wallet (Friendbot)...
+   Agent wallet: GBT2TRDM464OU4FLPQFITTFUVMLNCNKIGKSPC5KHHT5ZTKQH77NG2XWJ
+3) Agent pays the invoice on-chain...
+   Tx hash: 09e112f12ebae89c798c898bc6e103d2886d22573f82fe6a00f90873ec09c2b5
+   Explorer: https://stellar.expert/explorer/testnet/tx/09e112f12ebae89c798c898bc6e103d2886d22573f82fe6a00f90873ec09c2b5
+4) Agent retries with the invoice id...
+   -> 200 UNLOCKED: Premium payload unlocked: Stellar settles in ~5s for a fraction of a cent.
+   Verified payer: GBT2TRDM464OU4FLPQFITTFUVMLNCNKIGKSPC5KHHT5ZTKQH77NG2XWJ
+---TEST---
+
+> orbitsplit@1.0.0 test
+> node --test
+
+✔ create assigns memo id within Stellar 28-byte limit (1.808722ms)
+✔ settle requires memo + amount + destination match (0.55998ms)
+✔ expired invoice is marked expired (0.310175ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.545095
